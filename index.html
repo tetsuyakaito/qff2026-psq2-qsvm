@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="PS-Q2 quantum-kernel classification results, reported from five-fold training-only cross-validation.">
+  <meta name="description" content="An AI-assisted Qiskit Fall Fest team hackathon comparing simulated quantum kernels with a classical SVM.">
   <title>PS-Q2 — Quantum-kernel results</title>
   <style>
     :root {
@@ -250,12 +250,12 @@
 <body>
   <main>
     <header>
-      <p class="eyebrow">Qiskit Fall Fest 2026 · QML Track · PS-Q2</p>
-      <h1>A six-qubit kernel, <i>measured honestly.</i></h1>
-      <p class="intro">This submission compares ideal and QFF2026-v2 noisy quantum kernels with an all-feature classical RBF-SVM. The scores below are five-fold cross-validation results on the labeled training set. The 200 official test rows have no labels, so no test accuracy is reported.</p>
+      <p class="eyebrow">Qiskit Fall Fest 2026 · Team hackathon · Phase 2 · PS-Q2</p>
+      <h1>Quantum kernels, <i>simulated.</i></h1>
+      <p class="intro">This AI-assisted team hackathon project compares simulated ideal and QFF2026-v2 noisy quantum kernels with an all-feature classical RBF-SVM on the organizer-provided synthetic dataset. The same five folds were used to select settings and report balanced accuracy, so the results are exploratory. The 200 official test rows have no labels, so no test accuracy is reported.</p>
       <ul class="facts" aria-label="Experiment setup">
         <li>800 labeled training rows</li>
-        <li>50 input features</li>
+        <li>50 input features · synthetic data</li>
         <li>6 PCA components · 6 qubits</li>
         <li>5 stratified folds · seed 42</li>
         <li>Noise model QFF2026-v2</li>
@@ -267,7 +267,7 @@
         <h2 id="scores-title">The three models land together.</h2>
         <p class="section-note">Mean balanced accuracy · training-only CV</p>
       </div>
-      <p class="lead">The noisy quantum kernel and the classical RBF baseline differ by 0.0007 on these folds. The overlap in fold intervals supports a cautious reading; this run does not establish a quantum advantage.</p>
+      <p class="lead">The noisy quantum kernel and classical RBF-SVM differ by about 0.07 percentage points on these folds. We did not demonstrate a quantum advantage. The quantum model uses six PCA components; the classical model uses all 50 features.</p>
       <div class="grid" aria-label="Selected model cross-validation results">
         <article class="card metric-card">
           <span class="label">Ideal quantum kernel</span>
@@ -341,7 +341,7 @@
         </div>
       </figure>
 
-      <div class="callout"><strong>How to read this:</strong> scores and intervals summarize the same five training folds. They are not hidden-test results or independent experiments. The plotted axis starts at 0.68 to show the small differences clearly.</div>
+      <div class="callout"><strong>How to read this:</strong> scores and intervals summarize the same five folds used to choose settings. They are descriptive, not independent test results, and overlap does not establish statistical equivalence. The plotted axis starts at 0.68 to show the small differences clearly.</div>
 
       <h3 style="margin:28px 0 10px">Selected settings and fold scores</h3>
       <div class="table-wrap">
@@ -447,13 +447,13 @@
         </article>
         <article class="card method-card">
           <span class="index">3,555,600</span>
-          <h3>Unique kernel entries</h3>
-          <p>Pairwise overlaps are classical post-processing of reusable simulated states, not separate circuit executions.</p>
+          <h3>Unique entries within each kernel</h3>
+          <p>Pairwise overlaps are classical post-processing of reusable simulated states, not separate circuit executions. Counts are summed across folds and conditions, not globally distinct data pairs.</p>
         </article>
         <article class="card method-card">
           <span class="index">14.781 s</span>
           <h3>Model run time</h3>
-          <p>Recorded for run_experiment() on the reporting machine; runtime depends on hardware.</p>
+          <p>Original run_experiment() simulator runtime on the reporting machine. This is not a hardware benchmark or evidence of speedup.</p>
         </article>
       </div>
     </section>
@@ -476,7 +476,7 @@
           <span class="label">Noise comparison</span>
           <div class="benchmark-value"><span>Noisy quantum − ideal quantum</span><strong>−0.0024</strong></div>
           <div class="benchmark-value"><span>Noisy quantum − classical RBF</span><strong>−0.0007</strong></div>
-          <p>Differences are mean balanced accuracy across the same five training folds. The fold intervals overlap substantially.</p>
+          <p>Differences are mean balanced accuracy across the same five training folds. These descriptive results do not establish statistical equivalence or robustness to noise.</p>
         </article>
       </div>
     </section>
@@ -514,7 +514,7 @@
         </article>
         <article class="card bell-results">
           <h3>Official Task A results</h3>
-          <p class="section-note" style="margin:4px 0 12px">8,192 shots in each measurement basis</p>
+          <p class="section-note" style="margin:4px 0 12px">8,192 shots in each measurement basis per condition</p>
           <div class="table-wrap">
             <table>
               <thead><tr><th>Measurement</th><th>Ideal</th><th>QFF2026-v2 noisy</th></tr></thead>
@@ -543,9 +543,9 @@
           <span class="label">Official QFT-3 benchmark</span>
           <h3 style="margin-top:8px">Routing and noisy fidelity</h3>
           <div class="benchmark-value"><span>Depth before → after transpilation</span><strong>6 → 18</strong></div>
-          <div class="benchmark-value"><span>Two-qubit gates · routing SWAPs</span><strong>9 · 0</strong></div>
+          <div class="benchmark-value"><span>Two-qubit gates · extra routing SWAPs</span><strong>9 · 0</strong></div>
           <div class="benchmark-value"><span>Ideal · QFF2026-v2 noisy fidelity</span><strong>1.000000 · 0.668377</strong></div>
-          <p>Zero routing SWAPs is a topology result; native-gate noise still lowers fidelity.</p>
+          <p>Zero extra routing SWAPs does not mean zero gates or zero noise. The benchmark counts routing overhead beyond the logical circuit. Native-gate noise still lowers fidelity.</p>
         </article>
       </div>
     </section>
@@ -555,8 +555,8 @@
       <dl class="term-grid">
         <div class="term"><dt>Balanced accuracy</dt><dd>Average recall across the two classes. The official PS-Q2 metric.</dd></div>
         <div class="term"><dt>Cross-validation (CV)</dt><dd>Repeated train/validation splits within the labeled training set. These scores estimate model selection performance, not hidden-test performance.</dd></div>
-        <div class="term"><dt>Quantum kernel / QSVM</dt><dd>A quantum circuit computes pairwise sample similarities; a classical SVM fits and predicts from that kernel.</dd></div>
-        <div class="term"><dt>Ideal / noisy kernel</dt><dd>Ideal uses exact statevector overlaps. Noisy uses normalized density-matrix overlaps under QFF2026-v2.</dd></div>
+        <div class="term"><dt>Quantum kernel / QSVM</dt><dd>A simulated quantum feature map encodes each sample into a state. Pairwise overlaps are computed classically here, and a classical SVM fits and predicts from the resulting kernel.</dd></div>
+        <div class="term"><dt>Ideal / noisy kernel</dt><dd>Ideal uses squared statevector overlaps. Noisy uses normalized Hilbert–Schmidt density-matrix overlaps under QFF2026-v2. Both are computed by classical simulation.</dd></div>
         <div class="term"><dt>Weak-ZZ ring</dt><dd>The fixed six-qubit feature map used by PS-Q2. Its six data-dependent ZZ interactions follow Processor D's highlighted cycle.</dd></div>
         <div class="term"><dt>RBF-SVM baseline</dt><dd>A classical support vector machine using all 50 standardized input features.</dd></div>
         <div class="term"><dt>Bell state and entanglement</dt><dd>|Φ⁺⟩ is a two-qubit entangled state. Its XX, YY, and ZZ correlations are combined into the official Task A fidelity.</dd></div>
@@ -567,8 +567,10 @@
     </section>
 
     <footer>
-      <p>Reported values are generated artifacts from the QFF2026 QML Track v3 Phase 2 submission. No hidden-test metric or quantum-advantage claim is made.</p>
+      <p>Reported values are generated artifacts from our AI-assisted QFF2026 QML Track v3 team hackathon submission. The dataset, noise model and benchmarks came from the organizer kit. These are simulated, exploratory results, not hidden-test metrics or evidence of quantum advantage.</p>
       <nav class="sources" aria-label="Source files">
+        <a href="https://github.com/tetsuyakaito/qff2026-psq2-qsvm">Project README</a>
+        <a href="https://github.com/tetsuyakaito/qff2026-psq2-qsvm/blob/main/results.md">Detailed report</a>
         <a href="https://github.com/tetsuyakaito/qff2026-psq2-qsvm/blob/main/solution.ipynb">Notebook</a>
         <a href="https://github.com/tetsuyakaito/qff2026-psq2-qsvm/blob/main/q2_solution.py">Model code</a>
         <a href="https://github.com/tetsuyakaito/qff2026-psq2-qsvm/blob/main/results/phase2/q2_metrics.json">PS-Q2 metrics</a>
@@ -609,7 +611,7 @@
       });
       const nodeElements = nodes.map(node => {
         const group = document.createElementNS(ns, "g");
-        group.setAttribute("aria-label", `Physical qubit ${node.id}`);
+        group.setAttribute("aria-label", `Simulated processor qubit ${node.id}`);
         const circle = document.createElementNS(ns, "circle");
         circle.setAttribute("class", "network-node");
         const label = document.createElementNS(ns, "text");

@@ -49,9 +49,10 @@ returned object and displays its model-selection, noise, and resource sections.
 
 Noise lowers mean balanced accuracy by only **0.0024** in this simulation. The
 noisy quantum and classical means differ by **0.0007**, while their descriptive
-intervals overlap heavily. The honest conclusion is parity on these folds, not
-evidence of quantum advantage. The official hidden test alone determines the
-submission metric.
+intervals overlap heavily. The observed means are close on these folds, but
+this is not an equivalence test or evidence of quantum advantage. Settings
+were selected and reported using the same folds; the models also use different
+feature representations. The official hidden test alone determines the submission metric.
 
 The ideal-to-noisy training-kernel mean absolute difference is **0.0733**, while
 mean centered kernel alignment remains **0.9976**. Mean off-diagonal standard
@@ -66,7 +67,7 @@ concentration without destroying the learned geometry.
 | **`C=1`** | **0.7290** | **0.7266** |
 | `C=10` | 0.7214 | 0.7165 |
 
-The middle setting is consistently best without relying on the test set. As a
+The middle setting has the highest reported mean in this grid on these training folds; it was not selected using hidden test labels. As a
 broader development ablation, the repository's previous 200-row, first-six-
 feature, PCA4 pipeline scored 0.5148 ideal and 0.5099 noisy on its three folds;
 the final full-data/all-feature/PCA6 pipeline reaches 0.7290 and 0.7266. Because
@@ -197,7 +198,10 @@ classifier's ring does not claim that every available edge must be used.
 From a clean clone on Linux/WSL:
 
 ```bash
-python3 -m venv .venv && . .venv/bin/activate && python -m pip install -r qml-requirements.txt && python -m nbconvert --to notebook --execute solution.ipynb --inplace --ExecutePreprocessor.timeout=-1
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r qml-requirements.txt
+python -m nbconvert --to notebook --execute solution.ipynb --output solution-rerun.ipynb --ExecutePreprocessor.kernel_name=python3 --ExecutePreprocessor.timeout=1200
 ```
 
 The notebook checks every direct package pin before importing the benchmark,
@@ -209,8 +213,7 @@ python tools/validate_predictions.py q2 predictions_q2.csv
 ```
 
 Any package mismatch, Task B result mismatch, model failure, or validator error
-aborts execution. No application-control exception or unofficial structural
-check is required.
+aborts execution. See [independent reproduction evidence](docs/reproduction.md) for the exact results and limitations.
 
 ## 7. Phase 1 archive boundary
 

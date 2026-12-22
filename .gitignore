@@ -43,3 +43,10 @@ qml-env/
 # Jupyter Notebook checkpoints
 .ipynb_checkpoints
 */.ipynb_checkpoints/*
+
+# Local secrets and regenerated notebooks
+.env
+.env.*
+*.pem
+*.key
+*-rerun.ipynb

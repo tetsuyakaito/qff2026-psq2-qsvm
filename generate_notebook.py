@@ -45,6 +45,7 @@ def build_and_run_notebook(output_path: str = "main.ipynb") -> None:
         "# Qiskit Fall Fest 2026 — Track 4 (QML)\n"
         "## PS-Q2: Quantum Kernel Estimator & Support Vector Machine (QSVM)\n"
         "\n"
+        "> **Historical Phase 1 archive.** All results are simulated; this is not the Phase 2 submission. See [solution.ipynb](solution.ipynb), [results.md](results.md), and the [clarified historical report](report.md).\n\n"
         "### 1. Executive Summary & Problem Formulation\n"
         "In this benchmark study, we perform an end-to-end architectural evaluation of **4-qubit Quantum Support Vector Machines (QSVM)** "
         "employing parameterized `ZZFeatureMap` quantum circuits. We investigate performance under **frozen QFF 2026 synthetic noise** "
@@ -333,20 +334,11 @@ def build_and_run_notebook(output_path: str = "main.ipynb") -> None:
     # Section 7: Step 6: Architectural Co-Design Conclusions & Phase 2 Readiness
     # ──────────────────────────────────────────────────────────────────────────
     sec7_md = (
-        "## Step 6: Architectural Co-Design Conclusions & Phase 2 Readiness\n"
+        "## Phase 1 observations and limitations\n"
         "\n"
-        "### Key Architectural Insights\n"
-        "1. **Graph Topology as an Error-Mitigating Lever**: Processor B's heavy-hex cycle structure `[1, 2, 5, 6]` reduced SWAP overhead by 33% "
-        "compared to Processor A's branching tree. This translated into lower two-qubit gate exposure and preserved kernel contrast.\n"
-        "2. **Mitigation Efficacy**: Negative eigenvalue clipping and diagonal normalization restored kernel positive semi-definiteness, "
-        "preventing dual optimization failures in `SVC(kernel='precomputed')` and recovering classification accuracy.\n"
-        "3. **Quantum Expressivity**: Quantum feature maps capture non-linear feature interactions without explicit dimensional lifting. On quantum-aligned parity datasets, "
-        "QSVM demonstrates clear geometric alignment advantages over standard classical kernels.\n"
+        "Under the modeled coupling maps, the full-entanglement feature map transpiled to fewer CX gates and lower depth on B than on A. The reported SWAP numbers are gate-count estimates, not verified routing traces. In the recorded example, diagonal normalization and eigenvalue clipping reduced the kernel's relative error to the ideal matrix, but do not guarantee PSD or remove physical noise. Classical RBF-SVM outperformed the simulated quantum models on this small synthetic dataset. The decision-boundary illustration uses classical RBF models, not quantum decision boundaries.\n"
         "\n"
-        "### Phase 2 Readiness\n"
-        "- Ready for multi-partite Bell-state correlations and non-locality witness operators.\n"
-        "- Parameterized circuit compilation validated for dynamic circuits and mid-circuit measurement feedforward.\n"
-        "- Fully compatible with Qiskit 1.x/2.x execution standards.\n"
+        "All results are simulations and the overlapping repeated splits reuse inputs scaled on an earlier split. This archive does not establish hardware performance, quantum advantage, or validation of dynamic or 16-qubit circuits. For the final Phase 2 submission, use [solution.ipynb](solution.ipynb) and [results.md](results.md).\n"
     )
     nb.cells.append(new_markdown_cell(sec7_md))
 
